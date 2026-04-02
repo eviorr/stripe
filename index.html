@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verified Stripe Business — Eviorr</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:     #0a0812;
+  --bg2:    #0d0b18;
+  --card:   #110f1e;
+  --card2:  #161428;
+  --stripe: #635bff;
+  --stripe2:#7c74ff;
+  --stripe3:#a8a4ff;
+  --glow:   rgba(99,91,255,0.15);
+  --border: rgba(99,91,255,0.18);
+  --border2:rgba(255,255,255,0.06);
+  --text:   #c4c0e0;
+  --text2:  #4a4570;
+  --white:  #ffffff;
+  --green:  #00d97e;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scrollbar-width:none;}
+html::-webkit-scrollbar{display:none;}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;}
+
+/* BG */
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(99,91,255,0.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(99,91,255,0.04) 1px,transparent 1px);
+  background-size:60px 60px;}
+.bg-glow{position:fixed;top:-200px;left:50%;transform:translateX(-50%);
+  width:1000px;height:600px;
+  background:radial-gradient(ellipse,rgba(99,91,255,0.09) 0%,transparent 65%);
+  pointer-events:none;z-index:0;}
+.bg-glow2{position:fixed;bottom:-200px;right:-100px;
+  width:500px;height:500px;
+  background:radial-gradient(ellipse,rgba(99,91,255,0.05) 0%,transparent 65%);
+  pointer-events:none;z-index:0;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:60px;
+  background:rgba(10,8,18,0.92);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border2);}
+.nav-inner{max-width:1060px;margin:0 auto;height:100%;
+  display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-mark{width:28px;height:28px;border-radius:7px;
+  background:linear-gradient(135deg,#4f46e5,var(--stripe2));
+  display:flex;align-items:center;justify-content:center;}
+.logo-mark svg{width:15px;height:15px;color:#fff;}
+.logo-name{font-size:17px;font-weight:800;color:var(--white);letter-spacing:-0.02em;}
+.logo-name span{color:var(--stripe3);}
+.nav-cta{background:var(--stripe);color:#fff;text-decoration:none;
+  padding:8px 20px;border-radius:6px;font-size:13px;font-weight:700;
+  transition:filter 0.2s;}
+.nav-cta:hover{filter:brightness(1.15);}
+
+/* LAYOUT */
+section{position:relative;z-index:1;}
+.container{max-width:1060px;margin:0 auto;padding:0 28px;}
+.pad{padding:100px 0;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:120px 28px 80px;}
+
+.pill{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(99,91,255,0.1);border:1px solid rgba(99,91,255,0.25);
+  border-radius:100px;padding:6px 18px;
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.25em;
+  color:var(--stripe3);text-transform:uppercase;margin-bottom:32px;
+  opacity:0;animation:up 0.5s ease forwards 0.1s;}
+.pill-dot{width:5px;height:5px;border-radius:50%;background:var(--stripe3);
+  animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+h1{font-size:clamp(44px,7vw,92px);font-weight:800;line-height:0.95;
+  letter-spacing:-0.025em;color:var(--white);margin-bottom:10px;
+  opacity:0;animation:up 0.6s ease forwards 0.2s;}
+h1 .purple{color:var(--stripe3);}
+h1 .sub{display:block;font-size:0.36em;font-weight:500;
+  color:var(--text2);letter-spacing:0;margin-top:16px;
+  font-family:'Plus Jakarta Sans',sans-serif;}
+
+.hero-desc{font-size:17px;color:var(--text2);line-height:1.8;
+  max-width:500px;margin:24px auto 48px;
+  opacity:0;animation:up 0.6s ease forwards 0.35s;}
+
+/* STRIPE LOGO BIG */
+.stripe-hero{display:inline-flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:18px 32px;margin-bottom:48px;
+  opacity:0;animation:up 0.6s ease forwards 0.5s;}
+.stripe-s{width:48px;height:48px;background:linear-gradient(135deg,#4f46e5,var(--stripe2));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:800;color:#fff;font-style:italic;}
+.stripe-info{text-align:left;}
+.stripe-name{font-size:18px;font-weight:800;color:var(--white);letter-spacing:-0.01em;}
+.stripe-tag{font-size:11px;color:var(--text2);margin-top:2px;}
+
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:up 0.6s ease forwards 0.65s;}
+.btn-stripe{display:inline-flex;align-items:center;gap:9px;
+  background:var(--stripe);color:#fff;text-decoration:none;
+  font-size:15px;font-weight:700;padding:15px 32px;border-radius:8px;
+  box-shadow:0 8px 28px rgba(99,91,255,0.3);transition:all 0.25s;}
+.btn-stripe:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 14px 40px rgba(99,91,255,0.4);}
+.btn-ghost{display:inline-flex;align-items:center;gap:9px;
+  background:transparent;border:1px solid var(--border2);
+  color:var(--text);text-decoration:none;
+  font-size:15px;font-weight:600;padding:15px 32px;border-radius:8px;transition:all 0.25s;}
+.btn-ghost:hover{border-color:var(--border);color:var(--white);}
+.btn-stripe svg,.btn-ghost svg{width:17px;height:17px;}
+
+/* GOODBYE BOX */
+.goodbye{margin-top:64px;
+  background:linear-gradient(135deg,rgba(99,91,255,0.08),rgba(99,91,255,0.03));
+  border:1px solid var(--border);border-radius:16px;padding:32px 40px;
+  position:relative;overflow:hidden;
+  opacity:0;animation:up 0.7s ease forwards 0.8s;}
+.goodbye::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--stripe),transparent);}
+.goodbye-title{font-size:clamp(22px,3vw,32px);font-weight:800;color:var(--white);
+  margin-bottom:10px;letter-spacing:-0.02em;}
+.goodbye-title span{color:var(--stripe3);}
+.goodbye-desc{font-size:14px;color:var(--text2);line-height:1.75;}
+.goodbye-desc strong{color:var(--text);}
+
+/* WHAT'S INCLUDED */
+#included{background:var(--bg2);}
+.eyebrow{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.35em;
+  text-transform:uppercase;color:var(--stripe3);margin-bottom:18px;
+  display:flex;align-items:center;justify-content:center;gap:12px;}
+.eyebrow::before,.eyebrow::after{content:'';width:20px;height:1px;background:rgba(99,91,255,0.4);}
+h2{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-0.02em;
+  color:var(--white);margin-bottom:14px;text-align:center;}
+h2 .acc{color:var(--stripe3);}
+.sub{font-size:15px;color:var(--text2);max-width:480px;margin:0 auto 52px;
+  text-align:center;line-height:1.75;}
+
+.inc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  background:var(--border2);border-radius:14px;overflow:hidden;}
+@media(max-width:720px){.inc-grid{grid-template-columns:1fr;}}
+
+.inc-card{background:var(--card);padding:32px 28px;
+  display:flex;flex-direction:column;gap:14px;
+  transition:background 0.25s;}
+.inc-card:hover{background:var(--card2);}
+.inc-card::before{content:'';display:block;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(99,91,255,0.5),transparent);
+  margin:-32px -28px 0;margin-bottom:14px;}
+
+.inc-icon{width:44px;height:44px;border-radius:10px;
+  background:rgba(99,91,255,0.1);border:1px solid rgba(99,91,255,0.2);
+  display:flex;align-items:center;justify-content:center;}
+.inc-icon svg{width:20px;height:20px;color:var(--stripe3);}
+.inc-title{font-size:15px;font-weight:800;color:var(--white);letter-spacing:-0.01em;}
+.inc-desc{font-size:13px;color:var(--text2);line-height:1.65;}
+.inc-desc strong{color:var(--text);}
+
+/* PRICING */
+#pricing{background:var(--bg);}
+.price-card{max-width:520px;margin:0 auto;
+  background:linear-gradient(145deg,#130f24,#0f0c1e);
+  border:1px solid rgba(99,91,255,0.3);border-radius:20px;
+  padding:48px 44px;text-align:center;position:relative;overflow:hidden;
+  box-shadow:0 0 80px rgba(99,91,255,0.08);}
+.price-card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--stripe),transparent);}
+.price-card::after{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:300px;height:200px;
+  background:radial-gradient(ellipse,rgba(99,91,255,0.12),transparent 70%);
+  pointer-events:none;}
+
+.price-tag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.3em;
+  color:var(--stripe3);margin-bottom:18px;}
+.price-name{font-size:24px;font-weight:800;color:var(--white);margin-bottom:4px;letter-spacing:-0.02em;}
+.price-tagline{font-size:13px;color:var(--text2);margin-bottom:28px;}
+
+.price-was{font-size:12px;color:rgba(255,255,255,0.18);text-decoration:line-through;margin-bottom:6px;}
+.price-big{font-size:84px;font-weight:800;color:var(--stripe3);
+  line-height:1;letter-spacing:-0.04em;}
+.price-big sup{font-size:34px;vertical-align:super;}
+.price-note{font-size:12px;color:var(--text2);margin-top:6px;margin-bottom:32px;}
+
+.price-feats{display:flex;flex-direction:column;gap:11px;
+  text-align:left;margin-bottom:32px;}
+.pf{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--text);}
+.pf-check{width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  background:rgba(99,91,255,0.15);
+  display:flex;align-items:center;justify-content:center;}
+.pf-check svg{width:11px;height:11px;color:var(--stripe3);}
+
+.price-btn{display:block;width:100%;background:var(--stripe);color:#fff;
+  text-decoration:none;font-size:16px;font-weight:800;
+  padding:18px;border-radius:10px;
+  box-shadow:0 8px 28px rgba(99,91,255,0.3);transition:all 0.25s;}
+.price-btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 14px 40px rgba(99,91,255,0.4);}
+.price-sub{font-size:12px;color:var(--text2);margin-top:14px;}
+
+/* CONTACT */
+#contact{background:var(--bg2);padding:100px 28px;text-align:center;}
+.contact-wrap{max-width:480px;margin:0 auto;}
+.c-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px;}
+.c-btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;
+  border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;transition:all 0.25s;}
+.c-btn.tg{background:var(--stripe);color:#fff;box-shadow:0 4px 20px rgba(99,91,255,0.25);}
+.c-btn.tg:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(99,91,255,0.4);}
+.c-btn.dc{background:rgba(114,137,218,0.08);border:1px solid rgba(114,137,218,0.2);color:#7289da;}
+.c-btn.dc:hover{background:rgba(114,137,218,0.15);transform:translateY(-2px);}
+.c-btn svg{width:17px;height:17px;}
+
+footer{border-top:1px solid var(--border2);padding:24px;text-align:center;
+  font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,0.1);letter-spacing:0.05em;}
+
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.18s;}.d3{transition-delay:0.26s;}
+@media(max-width:600px){.nav-cta{display:none;}.hero-btns{flex-direction:column;align-items:center;}.price-card{padding:32px 24px;}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <span class="logo-name">Eviorr<span>.</span></span>
+    </a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="pill"><div class="pill-dot"></div>Fully Verified · LLC Backed · Ready to Use</div>
+
+    <h1>
+      Say Goodbye to<br><span class="purple">Stripe Limitations.</span>
+      <span class="sub">Legal · Verified · Full Ownership Transfer · Website Included</span>
+    </h1>
+
+    <p class="hero-desc">Stop losing sleep over account bans and payment holds. Get a fully verified Stripe business account backed by a real LLC — with full ownership transfer and a ready-made website to run it on.</p>
+
+    <div class="stripe-hero">
+      <div class="stripe-s">S</div>
+      <div class="stripe-info">
+        <div class="stripe-name">Stripe Business Account</div>
+        <div class="stripe-tag">Fully verified · LLC registered · Ownership transferable</div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a href="#pricing" class="btn-stripe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Get Yours — $149
+      </a>
+      <a href="https://t.me/Eviorr" target="_blank" class="btn-ghost">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.018 9.51c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.881.711z"/></svg>
+        Ask on Telegram
+      </a>
+    </div>
+
+    <div class="goodbye">
+      <div class="goodbye-title">No More <span>Random Freezes.</span> No More Holds.</div>
+      <div class="goodbye-desc">Every account comes with a <strong>real LLC company behind it</strong>, full KYC verification, and legitimate business documentation. Stripe sees a real business — because it is one.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDED -->
+<section id="included" class="pad">
+  <div class="container">
+    <div class="eyebrow reveal">Everything Included</div>
+    <h2 class="reveal">One Package.<br><span class="acc">Three Deliverables.</span></h2>
+    <p class="sub reveal">Everything you need to run a clean, unlimited Stripe business from day one.</p>
+
+    <div class="inc-grid">
+      <div class="inc-card reveal">
+        <div class="inc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+        <div class="inc-title">Real LLC Company</div>
+        <div class="inc-desc">A <strong>legitimate registered LLC</strong> in the US — the legal entity behind your Stripe account. Full ownership transfer included, everything in your name.</div>
+      </div>
+      <div class="inc-card reveal d1">
+        <div class="inc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div>
+        <div class="inc-title">Verified Stripe Account</div>
+        <div class="inc-desc">Fully KYC verified Stripe business account with <strong>real documents</strong>, real business info, real everything. No flags, no holds, no limitations.</div>
+      </div>
+      <div class="inc-card reveal d2">
+        <div class="inc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg></div>
+        <div class="inc-title">Ready-Made Website</div>
+        <div class="inc-desc">A <strong>fully built website</strong> connected to your Stripe account and ready to take payments from day one. No setup needed on your end.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pad">
+  <div class="container">
+    <div class="eyebrow reveal">Simple Pricing</div>
+    <h2 class="reveal" style="margin-bottom:48px">One Price. <span class="acc">Everything.</span></h2>
+
+    <div class="price-card reveal">
+      <div class="price-tag">✦ Complete Stripe Bundle</div>
+      <div class="price-name">Verified Stripe Business</div>
+      <div class="price-tagline">LLC + Stripe + Website — fully done for you</div>
+
+      <div class="price-was">Individual cost: $300+</div>
+      <div class="price-big"><sup>$</sup>149</div>
+      <div class="price-note">one-time · no recurring fees · full ownership</div>
+
+      <div class="price-feats">
+        <div class="pf"><div class="pf-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Real LLC company registered in your name</div>
+        <div class="pf"><div class="pf-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Fully verified Stripe business account</div>
+        <div class="pf"><div class="pf-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Full ownership transfer — 100% yours</div>
+        <div class="pf"><div class="pf-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Ready-made website connected to Stripe</div>
+        <div class="pf"><div class="pf-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>No bans · No holds · No limitations</div>
+        <div class="pf"><div class="pf-check"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Full support included after delivery</div>
+      </div>
+
+      <a href="https://t.me/Eviorr" target="_blank" class="price-btn">Get Started on Telegram →</a>
+      <div class="price-sub">Pay via USDT · ETH · LTC · SOL · BTC</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="eyebrow reveal" style="justify-content:center;margin-bottom:18px">Any Questions?</div>
+    <h2 class="reveal">Let's <span class="acc">Talk.</span></h2>
+    <p class="reveal" style="font-size:15px;color:var(--text2);margin-top:10px;">Message directly and get a reply within hours.</p>
+    <div class="c-btns reveal">
+      <a href="https://t.me/Eviorr" target="_blank" class="c-btn tg">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.018 9.51c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.881.711z"/></svg>
+        @Eviorr on Telegram
+      </a>
+      <a href="#" class="c-btn dc">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.11 18.1.128 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+        dyingfetuscal on Discord
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Eviorr · Verified Stripe Business Setup · All rights reserved</footer>
+
+<script>
+const io=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);io.unobserve(e.target);}
+  });
+},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
